@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Graphite palette */
+  --color-graphite-50: #f6f6f7;
+  --color-graphite-100: #e2e3e5;
+  --color-graphite-200: #c5c7cc;
+  --color-graphite-300: #a0a3ab;
+  --color-graphite-400: #7c808a;
+  --color-graphite-500: #61656f;
+  --color-graphite-600: #4d5058;
+  --color-graphite-700: #3f4148;
+  --color-graphite-800: #2b2d33;
+  --color-graphite-900: #1e2024;
+  --color-graphite-950: #141619;
+
+  /* Sandstone palette */
+  --color-sandstone-50: #faf8f5;
+  --color-sandstone-100: #f3eee7;
+  --color-sandstone-200: #e6dcd0;
+  --color-sandstone-300: #d5c5b2;
+  --color-sandstone-400: #c0a88f;
+  --color-sandstone-500: #ac8e71;
+  --color-sandstone-600: #93745a;
+  --color-sandstone-700: #785d48;
+  --color-sandstone-800: #624d3d;
+  --color-sandstone-900: #514034;
+
+  /* Bronze accent palette */
+  --color-bronze-50: #fbf6ef;
+  --color-bronze-100: #f5e9d6;
+  --color-bronze-200: #e9cfac;
+  --color-bronze-300: #dab07a;
+  --color-bronze-400: #ca8e4c;
+  --color-bronze-500: #b87333;
+  --color-bronze-600: #9f5b28;
+  --color-bronze-700: #804523;
+  --color-bronze-800: #693922;
+  --color-bronze-900: #57301f;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-sandstone-50);
+    color: var(--color-graphite-900);
+  }
+
+  .dark body {
+    background-color: var(--color-graphite-950);
+    color: var(--color-sandstone-100);
+  }
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 93, 72, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 93, 72, 0.45);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(213, 197, 178, 0.22);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(213, 197, 178, 0.36);
+}
+
+/* Print layout */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #141619 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-container {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+}
